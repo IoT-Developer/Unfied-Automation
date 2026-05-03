@@ -268,6 +268,56 @@
       filter: blur(0)
     }
 
+    /* Auto fade-in for cards/sections that don't have explicit .reveal */
+    .auto-fade-prep {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .8s var(--ease), transform .8s var(--ease)
+    }
+
+    .auto-fade-in {
+      opacity: 1 !important;
+      transform: none !important
+    }
+
+    /* Smooth hover lift for any card-like surface */
+    .stat-card,
+    .t-card,
+    .award-card,
+    .service-card,
+    .proj-card,
+    .founder-card,
+    .tech-card {
+      transition: transform .45s var(--ease), box-shadow .45s var(--ease), border-color .45s var(--ease), background .45s var(--ease) !important
+    }
+
+    .stat-card:hover,
+    .t-card:hover,
+    .award-card:hover,
+    .service-card:hover,
+    .proj-card:hover,
+    .founder-card:hover,
+    .tech-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border2) !important;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, .35), 0 0 0 1px rgba(0, 212, 255, .08)
+    }
+
+    /* Subtle entry on nav links + cta */
+    .nav-links a,
+    .nav-cta {
+      transition: color .3s var(--ease), transform .3s var(--ease), background .3s var(--ease), box-shadow .3s var(--ease) !important
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px) scale(1.02)
+    }
+
+    /* Image fade-in on load */
+    img {
+      transition: opacity .6s var(--ease), transform .6s var(--ease)
+    }
+
     .d1 {
       transition-delay: .08s
     }
@@ -317,7 +367,7 @@
     }
 
     .container {
-      max-width: 1240px;
+      max-width: 1340px;
       margin: 0 auto;
       padding: 0 clamp(1rem, 4vw, 4rem)
     }
@@ -706,7 +756,7 @@
       display: flex;
       align-items: center;
       padding: 9rem clamp(1rem, 4vw, 4rem) 5rem;
-      max-width: 1240px;
+      max-width: 1340px;
       margin: 0 auto;
       position: relative
     }
@@ -785,7 +835,32 @@
       display: block;
       -webkit-text-fill-color: transparent;
       -webkit-text-stroke: 1.5px rgba(0, 212, 255, .4);
-      font-style: italic
+      font-style: italic;
+      min-height: 1.1em;
+      white-space: nowrap;
+      overflow: visible
+    }
+
+    .hero-h1 .tw-text {
+      display: inline;
+      font-style: italic;
+    }
+
+    .hero-h1 .tw-caret {
+      display: inline-block;
+      width: 3px;
+      height: .85em;
+      vertical-align: -.05em;
+      margin-left: 6px;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+      animation: twBlink 1s steps(1) infinite;
+      -webkit-text-fill-color: var(--cyan);
+    }
+
+    @keyframes twBlink {
+      0%, 50% { opacity: 1 }
+      51%, 100% { opacity: 0 }
     }
 
     .hero-sub {
@@ -1496,6 +1571,30 @@
       padding: 2.2rem 2.8rem;
       backdrop-filter: blur(12px);
       margin-bottom: 2.5rem
+    }
+
+    /* ambient glows behind sections to remove empty-feel on wide screens */
+    #testimonials::before,
+    #hero::before {
+      content: "";
+      position: absolute;
+      top: 30%;
+      left: 50%;
+      width: 80%;
+      max-width: 1100px;
+      height: 520px;
+      transform: translate(-50%, -50%);
+      background:
+        radial-gradient(ellipse at center, rgba(0, 212, 255, .07), transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(4px)
+    }
+
+    #hero::before {
+      top: 45%;
+      height: 600px;
+      background: radial-gradient(ellipse at center, rgba(0, 102, 255, .08), transparent 70%)
     }
 
     .rating-big-num {
@@ -2519,6 +2618,133 @@
         height: 1px
       }
     }
+
+    /* ===== ADDITIONAL MOBILE FIXES ===== */
+    @media (max-width: 900px) {
+      .container {
+        padding: 0 1.1rem
+      }
+
+      #hero {
+        padding: 7rem 1.1rem 3.5rem;
+      }
+
+      .hero-h1 {
+        font-size: clamp(2.4rem, 9vw, 3.6rem) !important;
+        line-height: 1.05
+      }
+
+      .hero-h1 .line3 {
+        white-space: normal;
+      }
+
+      .hero-h1 .tw-caret {
+        height: .8em;
+      }
+
+      .hero-sub {
+        font-size: 1rem
+      }
+
+      .section-title {
+        font-size: clamp(1.9rem, 6.5vw, 2.6rem) !important
+      }
+
+      .hero-stats {
+        gap: 1.6rem 2rem;
+      }
+    }
+
+    @media (max-width: 560px) {
+      nav {
+        padding: .85rem 1rem !important
+      }
+
+      .nav-cta {
+        display: none
+      }
+
+      .nav-brand-text h2 {
+        font-size: .95rem
+      }
+
+      .nav-brand-text span {
+        font-size: .58rem
+      }
+
+      .nav-logo {
+        width: 36px;
+        height: 36px
+      }
+
+      #hero {
+        padding: 6.5rem 1rem 3rem
+      }
+
+      .hero-badge {
+        padding: .35rem .9rem .35rem .55rem;
+        margin-bottom: 1.4rem
+      }
+
+      .hero-badge span {
+        font-size: .72rem
+      }
+
+      .hero-h1 {
+        font-size: 2.2rem !important
+      }
+
+      .hero-stats {
+        gap: 1.2rem 1.8rem;
+        margin-top: 2.2rem;
+        padding-top: 1.8rem
+      }
+
+      .hstat-num {
+        font-size: 1.7rem
+      }
+
+      .hstat-label {
+        font-size: .7rem
+      }
+
+      .container {
+        padding: 0 .95rem
+      }
+
+      .section-pad {
+        padding: 3.5rem 0
+      }
+
+      .t-card,
+      .stat-card,
+      .award-card,
+      .service-card,
+      .proj-card {
+        padding: 1.1rem !important
+      }
+
+      .review-submit {
+        padding: 1.1rem !important
+      }
+
+      .review-input,
+      .review-textarea {
+        font-size: 15px !important
+      }
+
+      h1, h2, h3 {
+        word-break: break-word
+      }
+
+      .marquee-track {
+        gap: 1.2rem !important
+      }
+
+      .m-item {
+        font-size: .85rem !important
+      }
+    }
   </style>
 </head>
 
@@ -2585,7 +2811,7 @@
       <h1 class="hero-h1">
         <span class="line1">Connecting</span>
         <span class="line2">The Physical</span>
-        <span class="line3">To Intelligence</span>
+        <span class="line3"><span class="tw-text" id="tw-text"></span><span class="tw-caret" aria-hidden="true"></span></span>
       </h1>
       <p class="hero-sub">We engineer IoT and AIoT systems that bridge industrial machinery, smart environments, and
         cloud intelligence &mdash; delivering automation that works reliably in the real world.</p>
@@ -3703,6 +3929,75 @@
         setTimeout(function () { var fc = document.querySelector('#testimonials-grid .t-card'); if (fc) fc.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 200);
       });
       renderReviews();
+    })();
+
+    /* ================= TYPEWRITER EFFECT (Hero) ================= */
+    (function () {
+      var el = document.getElementById('tw-text');
+      if (!el) return;
+      var phrases = [
+        'To Intelligence',
+        'IoT Developer',
+        'AIoT & Robotics Expert',
+        'Smart Automation Pioneer',
+        'Edge AI Engineering'
+      ];
+      var pi = 0, ci = 0, deleting = false;
+      var TYPE_SPEED = 85, DELETE_SPEED = 45, HOLD = 1600, START_DELAY = 700;
+
+      function tick() {
+        var phrase = phrases[pi];
+        if (!deleting) {
+          ci++;
+          el.textContent = phrase.slice(0, ci);
+          if (ci === phrase.length) {
+            deleting = true;
+            return setTimeout(tick, HOLD);
+          }
+          return setTimeout(tick, TYPE_SPEED + Math.random() * 60);
+        } else {
+          ci--;
+          el.textContent = phrase.slice(0, ci);
+          if (ci === 0) {
+            deleting = false;
+            pi = (pi + 1) % phrases.length;
+            return setTimeout(tick, 350);
+          }
+          return setTimeout(tick, DELETE_SPEED);
+        }
+      }
+      setTimeout(tick, START_DELAY);
+    })();
+
+    /* ================= EXTRA TRANSITION & SCROLL POLISH ================= */
+    (function () {
+      // Parallax-ish subtle move on hero visual rings as you scroll
+      var hv = document.querySelector('.hv-rings');
+      if (hv) {
+        window.addEventListener('scroll', function () {
+          var y = window.scrollY;
+          if (y < 800) {
+            hv.style.transform = 'translateY(' + (y * 0.08) + 'px)';
+          }
+        }, { passive: true });
+      }
+
+      // Auto-add reveal class to common content blocks that don't have it yet
+      var autoReveal = document.querySelectorAll(
+        'section .container > *:not(.reveal):not(script):not(style), .stat-card, .t-card, .award-card, .service-card, .proj-card'
+      );
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add('auto-fade-in');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+      autoReveal.forEach(function (el) {
+        el.classList.add('auto-fade-prep');
+        io.observe(el);
+      });
     })();
   </script>
 </body>
